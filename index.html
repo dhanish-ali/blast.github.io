@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>blast.in - Aesthetic Fashion</title>
+    
+    <!-- Link to the CSS file -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo-link">
+                <h1 class="logo-text">
+                    <span class="logo-accent">B</span>LAST.IN
+                </h1>
+            </a>
+            <button id="adminBtn" class="button-primary admin-button">
+                Admin
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+        <h2 class="section-title">Latest Collection</h2>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="product-grid">
+            <!-- Sample Product Card 1 -->
+            <div class="product-card" data-product-id="sample1">
+                <div class="product-image-container">
+                    <img src="https://placehold.co/600x800/f1f1f1/d9534f?text=BLAST.IN" alt="Dress" class="product-image">
+                    <button class="delete-button admin-control">&times;</button>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Rose Petal Blouse</h3>
+                    <p class="product-price">₹1,499</p>
+                    <p class="product-description">A light and airy blouse with delicate detailing, perfect for a sunny day out.</p>
+                    <div class="product-sizes">
+                        <span class="size-tag">S</span>
+                        <span class="size-tag">M</span>
+                        <span class="size-tag">L</span>
+                    </div>
+                    <button class="button-primary buy-button">Buy Now</button>
+                </div>
+            </div>
+             <!-- Sample Product Card 2 -->
+            <div class="product-card" data-product-id="sample2">
+                 <div class="product-image-container">
+                    <img src="https://placehold.co/600x800/f9f9f9/c94b4b?text=AESTHETIC" alt="Dress" class="product-image">
+                     <button class="delete-button admin-control">&times;</button>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Sunset Flare Dress</h3>
+                    <p class="product-price">₹2,299</p>
+                    <p class="product-description">A beautiful dress with a gradient color that mimics a soft sunset.</p>
+                    <div class="product-sizes">
+                        <span class="size-tag">M</span>
+                        <span class="size-tag">L</span>
+                        <span class="size-tag">XL</span>
+                    </div>
+                    <button class="button-primary buy-button">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 blast.in | Designed by Dhanish</p>
+        </div>
+    </footer>
+
+    <!-- MODALS (Pop-ups) -->
+
+    <!-- Passkey Modal -->
+    <div id="passkeyModal" class="modal-backdrop">
+        <div class="modal-content">
+            <h2 class="modal-title">Admin Access</h2>
+            <form id="passkeyForm">
+                <div class="form-group">
+                    <label for="passkey">Enter Passkey</label>
+                    <input type="password" id="passkey" class="form-input" required>
+                    <p id="passkeyError" class="form-error">Incorrect Passkey. Please try again.</p>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="closePasskeyModal" class="button-secondary">Cancel</button>
+                    <button type="submit" class="button-primary">Enter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Upload Modal -->
+    <div id="adminModal" class="modal-backdrop">
+        <div class="modal-content">
+            <h2 class="modal-title">Upload New Product</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="dressName">Dress Name</label>
+                    <input type="text" id="dressName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="price">Price (e.g., ₹1499)</label>
+                    <input type="text" id="price" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="sizes">Sizes (comma-separated, e.g., S,M,XL)</label>
+                    <input type="text" id="sizes" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="3" class="form-input" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="imageUpload">Upload Image</label>
+                    <input type="file" id="imageUpload" accept="image/*" class="form-input-file">
+                    <img id="imagePreview" src="" alt="Image Preview" class="image-preview"/>
+                </div>
+                <div class="modal-actions">
+                     <button type="button" id="closeAdminModal" class="button-secondary">Cancel</button>
+                    <button type="submit" class="button-primary">Add Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Buy Now Modal -->
+    <div id="buyModal" class="modal-backdrop">
+        <div class="modal-content">
+            <h2 class="modal-title">Confirm Your Order</h2>
+            <div id="productInfo" class="buy-product-info"></div>
+            <form id="buyForm">
+                <div class="form-group">
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Full Address</label>
+                    <textarea id="address" rows="3" class="form-input" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="closeBuyModal" class="button-secondary">Cancel</button>
+                    <button type="submit" class="button-primary">Place Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Success Message Toast -->
+    <div id="successToast" class="toast">
+      Order Placed Successfully!
+    </div>
+
+    <!-- Link to the JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
